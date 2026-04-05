@@ -1,1 +1,26 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --color-primary: #1976d2;
+  --color-open: #2e7d32;
+  --color-open-bg: #f1f8f1;
+  --color-closed: #c62828;
+  --color-closed-bg: #fdf3f3;
+  --color-text-muted: #757575;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  color: #212121;
+  background: #f5f5f5;
+}
+
+h1, h2, h3 {
+  color: #212121;
+}

@@ -1,0 +1,130 @@
+.dashboard {
+  padding: 24px;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.dashboard-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.last-updated {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.refresh-btn {
+  padding: 6px 16px;
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.sensor-card {
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.1s;
+}
+
+.sensor-card:hover {
+  transform: translateY(-2px);
+}
+
+.sensor-card.open {
+  background: var(--color-open-bg);
+  border-left: 5px solid var(--color-open);
+}
+
+.sensor-card.closed {
+  background: var(--color-closed-bg);
+  border-left: 5px solid var(--color-closed);
+}
+
+.card-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.status-badge {
+  display: inline-block;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.sensor-card.open .status-badge {
+  color: var(--color-open);
+}
+
+.sensor-card.closed .status-badge {
+  color: var(--color-closed);
+}
+
+.card-hallic {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.card-time {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.card-footer {
+  margin-top: 4px;
+}
+
+.history-link {
+  font-size: 0.85rem;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.history-link:hover {
+  text-decoration: underline;
+}
+
+.loading,
+.empty {
+  text-align: center;
+  padding: 48px;
+  color: var(--color-text-muted);
+}
+
+.error {
+  background: #fff3f3;
+  border: 1px solid var(--color-closed);
+  border-radius: 6px;
+  padding: 12px 16px;
+  color: var(--color-closed);
+  margin-bottom: 16px;
+}

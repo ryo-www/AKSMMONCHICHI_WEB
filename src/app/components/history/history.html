@@ -1,0 +1,63 @@
+<div class="history">
+  <div class="history-header">
+    <a class="back-link" routerLink="/">← ダッシュボードへ</a>
+    <h1>履歴 - センサー: {{ sensorId() }}</h1>
+  </div>
+
+  <div class="filter-bar">
+    <label>
+      開始日時
+      <input type="datetime-local" [(ngModel)]="from" />
+    </label>
+    <label>
+      終了日時
+      <input type="datetime-local" [(ngModel)]="to" />
+    </label>
+    <button class="search-btn" (click)="search()" [disabled]="loading()">絞り込み</button>
+  </div>
+
+  @if (error()) {
+    <div class="error">{{ error() }}</div>
+  }
+
+  @if (loading()) {
+    <div class="loading">読み込み中...</div>
+  } @else {
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>日時</th>
+            <th>状態</th>
+            <th>磁気センサー</th>
+            <th>電力</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (record of records(); track record.dateTime + record.dateTimeMs) {
+            <tr [class.open]="record.isOpen" [class.closed]="!record.isOpen">
+              <td>{{ record.dateTime | date:'yyyy/MM/dd HH:mm:ss' }}.{{ record.dateTimeMs }}</td>
+              <td>
+                <span class="status-badge" [class.open]="record.isOpen" [class.closed]="!record.isOpen">
+                  {{ record.isOpen ? '開' : '閉' }}
+                </span>
+              </td>
+              <td>{{ record.hallicName }}</td>
+              <td>{{ record.power }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="empty">データがありません。</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <button (click)="prevPage()" [disabled]="page() === 0">前へ</button>
+      <span>{{ page() + 1 }} ページ</span>
+      <button (click)="nextPage()" [disabled]="!hasMore()">次へ</button>
+    </div>
+  }
+</div>

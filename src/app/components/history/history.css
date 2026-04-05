@@ -1,0 +1,150 @@
+.history {
+  padding: 24px;
+}
+
+.history-header {
+  margin-bottom: 20px;
+}
+
+.back-link {
+  font-size: 0.9rem;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.history-header h1 {
+  margin: 8px 0 0;
+  font-size: 1.4rem;
+}
+
+.filter-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.filter-bar label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.filter-bar input {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.search-btn {
+  padding: 8px 20px;
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.search-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th {
+  background: #f0f0f0;
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 2px solid #ddd;
+  white-space: nowrap;
+}
+
+td {
+  padding: 8px 14px;
+  border-bottom: 1px solid #eee;
+}
+
+tr.open td {
+  background: var(--color-open-bg);
+}
+
+tr.closed td {
+  background: var(--color-closed-bg);
+}
+
+.status-badge {
+  font-weight: 600;
+}
+
+.status-badge.open {
+  color: var(--color-open);
+}
+
+.status-badge.closed {
+  color: var(--color-closed);
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.pagination button {
+  padding: 6px 16px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.loading,
+.empty {
+  text-align: center;
+  padding: 48px;
+  color: var(--color-text-muted);
+}
+
+.error {
+  background: #fff3f3;
+  border: 1px solid var(--color-closed);
+  border-radius: 6px;
+  padding: 12px 16px;
+  color: var(--color-closed);
+  margin-bottom: 16px;
+}

@@ -1,0 +1,41 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h1>センサー一覧</h1>
+    <div class="dashboard-meta">
+      @if (lastUpdated()) {
+        <span class="last-updated">最終更新: {{ lastUpdated() | date:'yyyy/MM/dd HH:mm:ss' }}</span>
+      }
+      <button class="refresh-btn" (click)="loadData()" [disabled]="loading()">
+        更新
+      </button>
+    </div>
+  </div>
+
+  @if (loading() && sensors().length === 0) {
+    <div class="loading">読み込み中...</div>
+  }
+
+  @if (error()) {
+    <div class="error">{{ error() }}</div>
+  }
+
+  <div class="card-grid">
+    @for (sensor of sensors(); track sensor.sensorId) {
+      <div class="sensor-card" [class.open]="sensor.isOpen" [class.closed]="!sensor.isOpen">
+        <div class="card-name">{{ sensor.sensorName }}</div>
+        <div class="card-status">
+          <span class="status-badge">{{ sensor.isOpen ? '開' : '閉' }}</span>
+        </div>
+        <div class="card-hallic">{{ sensor.hallicName }}</div>
+        <div class="card-time">{{ sensor.dateTime | date:'yyyy/MM/dd HH:mm:ss' }}</div>
+        <div class="card-footer">
+          <a class="history-link" [routerLink]="['/history', sensor.sensorId]">履歴を見る</a>
+        </div>
+      </div>
+    } @empty {
+      @if (!loading()) {
+        <div class="empty">センサーデータがありません。</div>
+      }
+    }
+  </div>
+</div>
